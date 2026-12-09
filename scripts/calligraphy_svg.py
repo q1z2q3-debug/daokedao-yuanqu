@@ -33,6 +33,10 @@ STYLES = {
     "li_kai": dict(face="kai", ink="#1d2a33", grid=False, size=96, gap=112,
                    colw=150, slant=-0.4, stretch=1.18, dry=0.38, title="bottom_right",
                    note="润泽 书 · 元曲 · 冬", seal=78, seal_at="right_top"),
+    # 006 鲁卿庵中：篆意方笔、界格只留横线（竹简）、题头压右上横排
+    "zhuan_kai": dict(face="kai", ink="#2a3640", grid="heng", size=94, gap=112,
+                      colw=130, slant=-1.4, stretch=1.06, dry=0.20, title="top_right",
+                      note="润泽 书 · 元曲 · 庵中", seal=92, seal_at="left_below"),
     # 005 即事：方笔、纵长、无栏、题头压左下，款改右列
     "zhuang_kai": dict(face="kai", ink="#33251c", grid=False, size=100, gap=116,
                        colw=128, slant=-2.2, stretch=0.94, dry=0.12, title="bottom_left",
@@ -121,7 +125,13 @@ def build(title, lines, out, style):
     for ri, r in enumerate(rows):
         maxch = max(len(c) for c in r)
         y1, y2 = ytop + TOP - 46, ytop + TOP + maxch * GAP + 42
-        if st["grid"]:
+        if st["grid"] == "heng":
+            yy = y1
+            while yy <= y2:
+                parts.append(f'<line x1="{ML - 24}" y1="{yy}" x2="{ML + ncol * COLW + 24}" '
+                             f'y2="{yy}" stroke="{GRID}" stroke-width="1"/>')
+                yy += SIZE + st["gap"] * 0.22
+        elif st["grid"]:
             for i in range(ncol + 1):
                 x = ML + i * COLW
                 parts.append(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" '
@@ -146,6 +156,12 @@ def build(title, lines, out, style):
         tx = W - 70
         for i, ch in enumerate(title):
             emit(ch, tx, 100 + i * 48, 42, faces_=kai)
+    elif mode == "top_right":
+        n = len(title)
+        hx = W - 40 - n * 50
+        for ch in title:
+            emit(ch, hx, 92, 44, faces_=xing)
+            hx += 50
     elif mode == "bottom_left":
         hx = 60
         for ch in title:
@@ -166,6 +182,8 @@ def build(title, lines, out, style):
 
     note, nx = st["note"], 76
     ny0 = TOP + 60
+    if st["title"] == "top_right":
+        ny0 = 168
     if st["title"] in ("bottom_right", "bottom_left"):
         ny0 = 60
     if st["title"] == "bottom_left":
@@ -195,7 +213,7 @@ if __name__ == "__main__":
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     which = sys.argv[1:] or ["001", "002", "003"]
     per = {"001": "xing_yan", "002": "kai_shu", "003": "xing_mild", "004": "li_kai",
-           "005": "zhuang_kai"}
+           "005": "zhuang_kai", "006": "zhuan_kai"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
