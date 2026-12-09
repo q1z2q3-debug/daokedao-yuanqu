@@ -1,0 +1,38 @@
+# 润泽说 道可道之元曲
+
+八十课正编＋附册套数四支，一课一支，分十五辑。体例承《道可道之宋词》：行书书法栏、拼音声调线谱接田字格、儿童版／家长版双页对读、一课一主图、一课一朗诵。
+
+- 站点：https://q1z2q3-debug.github.io/daokedao-yuanqu/
+- 书名不带篇名，推文标题细到篇名，一章一用。
+- 选目见 `book/选目.md`。
+
+## 结构
+
+```
+docs/            站点（Pages 走 main:/docs）
+  lesson001.html …  index.html  mulu.html  fulu.html
+  img/    lessonNNN.jpg（主图）shufaNNN.svg（书法栏）
+  audio/  lessonNNN-v<VER>.mp3  fuluNN-v<VER>.mp3
+scripts/         build_songci.py（课页与首页）、build_toc.py、embed_fonts.py、
+                 calligraphy_svg.py、scene_yuanqu.py（主图）、paint_yuanqu.py（人马笔法）
+book/            选目、母本
+音频/            朗诵成片源
+图/              主图 PNG 与书法 SVG 源件
+```
+
+## 构建
+
+```bash
+python3 scripts/calligraphy_svg.py 001        # 书法栏 → docs/img/shufa001.svg
+python3 scripts/scene_yuanqu.py               # 主图 → 图/第001课.png
+python3 -c "from PIL import Image; Image.open('图/第001课.png').convert('RGB').save('docs/img/lesson001.jpg',quality=88,optimize=True)"
+python3 scripts/build_songci.py               # 课页与首页
+python3 scripts/build_toc.py                  # 目录
+python3 scripts/embed_fonts.py                # 字形子集
+```
+
+次序铁律：先定音轨与主图，再 `build_songci.py`，最后 `build_toc.py` → `embed_fonts.py`；改过 `build_toc.py` 之后必须再跑一次 `embed_fonts.py`。
+
+## 进度
+
+- 0.1.0：001 天净沙·秋思（页＋主图＋书法栏）；骨架、选目八十课定稿。
