@@ -112,6 +112,11 @@ STYLES = {
                       grid=False, size=146, gap=176, colw=198, slant=-1.6,
                       stretch=1.0, dry=0.20, title="top_right",
                       note="润泽 书 · 元曲 · 帆归", seal=84, seal_at="left_below"),
+    # 041 山坡羊·潼关怀古：龙藏行书压竖格，八列（末二句短），题压右上竖
+    "longcang_shu": dict(cols_per_row=8, per_line=True, face_set="longcang", ink="#282420",
+                         grid="shu", size=134, gap=168, colw=172, slant=-2.2,
+                         stretch=1.0, dry=0.20, title="right_top_col",
+                         note="润泽 书 · 元曲 · 怀古", seal=82, seal_at="left_below"),
     # 040 醉高歌·感怀：隶楷压横格，四句四列，大字，题压中上横排
     "li_kai_hang": dict(cols_per_row=4, per_line=True, face_set="mashan", ink="#2e2a22",
                         grid="heng", size=210, gap=230, colw=250, slant=0.6,
@@ -476,7 +481,8 @@ if __name__ == "__main__":
            "037": "mashan_da",
            "038": "wenkai_ge",
            "039": "mashan_shuang",
-           "040": "li_kai_hang"}
+           "040": "li_kai_hang",
+           "041": "longcang_shu"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
@@ -485,5 +491,5 @@ if __name__ == "__main__":
         for dst in (os.path.join(ROOT, "图", f"书法-第{no}课.svg"),
                     os.path.join(ROOT, "docs", "img", f"shufa{no}.svg")):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            p, wh = build(d["title"], d["lines"], dst, style)
+            p, wh = build(d["title"], d.get("cal_lines") or d["lines"], dst, style)
             print("ok", os.path.basename(p), style, wh, f"{os.path.getsize(p)//1024}KB")
