@@ -37,6 +37,10 @@ STYLES = {
     "longcang_hang": dict(face_set="longcang", ink="#2c2a24", grid=False, size=84, gap=98,
                           colw=116, slant=-2.6, stretch=1.02, dry=0.24, title="top_right",
                           note="润泽 书 · 元曲 · 大德歌春", seal=80, seal_at="left_below"),
+    # 012 得胜乐·夏：马善政毛笔楷大字、竖界格、题横排压底边中央、款在右上
+    "mashan_shu": dict(face_set="mashan", ink="#2e241c", grid=True, size=118, gap=136,
+                       colw=160, slant=-1.6, stretch=1.04, dry=0.20, title="bottom_center",
+                       note="润泽 书 · 元曲 · 得胜乐", seal=100, seal_at="right_top"),
     # 011 大德歌·冬：刘建毛草（狂草）大字、强行气、题竖列起右上腰，四时收束
     "cao_kuang": dict(face_set="maocao", ink="#2a2622", grid=False, size=98, gap=118,
                       colw=140, slant=-2.6, stretch=1.0, dry=0.14, title="right_center",
@@ -197,6 +201,12 @@ def build(title, lines, out, style):
         y0 = int(H * 0.40)
         for i, ch in enumerate(title):
             emit(ch, tx, y0 + i * 46, 40, faces_=kai)
+    elif mode == "bottom_center":
+        n = len(title.replace("·", "　"))
+        hx = (W - n * 62) / 2.0
+        for ch in title.replace("·", "　"):
+            emit(ch, hx, H - 96, 48, faces_=faces)
+            hx += 62
     elif mode == "right_center":
         tx, y0 = W - 92, int(H * 0.26)
         for i, ch in enumerate(title.replace("·", "　")):
@@ -266,7 +276,8 @@ if __name__ == "__main__":
            "008": "longcang_hang",
            "009": "xiao_wei_ge",
            "010": "wenkai_ye",
-           "011": "cao_kuang"}
+           "011": "cao_kuang",
+           "012": "mashan_shu"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
