@@ -37,6 +37,10 @@ STYLES = {
     "longcang_hang": dict(face_set="longcang", ink="#2c2a24", grid=False, size=84, gap=98,
                           colw=116, slant=-2.6, stretch=1.02, dry=0.24, title="top_right",
                           note="润泽 书 · 元曲 · 大德歌春", seal=80, seal_at="left_below"),
+    # 015 四块玉·别情：小薇清楷压横界格，题竖列起中左腰，款在右列、印压左下
+    "xiaowei_heng": dict(face_set="xiaowei", ink="#252a30", grid="heng", size=96, gap=124,
+                         colw=146, slant=-0.6, stretch=1.0, dry=0.12, title="left_mid_col",
+                         note="润泽 书 · 元曲 · 别情", seal=88, seal_at="right_top"),
     # 014 喜春来·春晚：马善政毛笔楷压双线界格，题横排压顶中央，款在右列
     "kai_shuang": dict(face="kai", ink="#26302e", grid="shuang", size=104, gap=128,
                        colw=152, slant=-1.0, stretch=1.0, dry=0.16, title="top_center",
@@ -216,6 +220,10 @@ def build(title, lines, out, style):
         y0 = int(H * 0.40)
         for i, ch in enumerate(title):
             emit(ch, tx, y0 + i * 46, 40, faces_=kai)
+    elif mode == "left_mid_col":
+        tx, y0 = 92, int(H * 0.20)
+        for i, ch in enumerate(title.replace("·", "　")):
+            emit(ch, tx, y0 + i * 48, 40, faces_=faces)
     elif mode == "top_center":
         n = len(title.replace("·", "　"))
         hx = (W - n * 58) / 2.0
@@ -264,18 +272,22 @@ def build(title, lines, out, style):
             emit(ch, hx, 100, 54, faces_=xing)
             hx += 64
 
-    note, nx = st["note"], 76
+    note, nx = st["note"], st.get("note_x", 76)
     ny0 = TOP + 60
-    if st["title"] == "top_right":
-        ny0 = 168
+    if st["title"] in ("top_right", "left_mid_col"):
+        ny0 = 174
     if st["title"] in ("bottom_right", "bottom_left"):
         ny0 = 60
     if st["title"] == "bottom_left":
         nx = W - 92
+    if st["title"] == "left_mid_col":
+        nx = W - 92
     for i, ch in enumerate(note):
         emit(ch, nx, ny0 + i * 32, 25, fill="#544a3e", faces_=kai)
     seal_w = st["seal"]
-    if st["title"] == "bottom_left":
+    if st["title"] == "left_mid_col":
+        sx, sy = W - 128, 174 + len(note) * 32 + 14
+    elif st["title"] == "bottom_left":
         sx, sy = 62, H - 238
     elif st["seal_at"] == "right_top" and st["title"] == "bottom_right":
         sx, sy = W - 128, H - 250
@@ -304,7 +316,8 @@ if __name__ == "__main__":
            "011": "cao_kuang",
            "012": "mashan_shu",
            "013": "zhimang_top",
-           "014": "kai_shuang"}
+           "014": "kai_shuang",
+           "015": "xiaowei_heng"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
