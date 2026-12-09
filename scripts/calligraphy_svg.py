@@ -112,6 +112,11 @@ STYLES = {
                       grid=False, size=146, gap=176, colw=198, slant=-1.6,
                       stretch=1.0, dry=0.20, title="top_right",
                       note="润泽 书 · 元曲 · 帆归", seal=84, seal_at="left_below"),
+    # 055 凭阑人·春情：小薇清楷无格大字，四句四列，题压中上偏右，款落左下
+    "xiaowei_big55": dict(cols_per_row=4, per_line=True, face_set="xiaowei",
+                          ink="#2e2a24", grid=False, size=172, gap=196, colw=214,
+                          slant=-1.4, stretch=1.02, dry=0.14, title="bottom_right",
+                          note="润泽 书 · 元曲 · 春情", seal=92, seal_at="left_top"),
     # 054 小桃红·春闺怨：志莽行书压方格，八句八列，题压左下
     "zhimang_ge54": dict(cols_per_row=8, per_line=True, face_set="zhimang",
                          ink="#282420", grid="ge", size=118, gap=140, colw=156,
@@ -556,7 +561,7 @@ if __name__ == "__main__":
            "047": "xiaowei_shu47",
            "048": "longcang_fang",
            "049": "zhimang_lie",
-           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54"}
+           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
