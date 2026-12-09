@@ -112,6 +112,11 @@ STYLES = {
                       grid=False, size=146, gap=176, colw=198, slant=-1.6,
                       stretch=1.0, dry=0.20, title="top_right",
                       note="润泽 书 · 元曲 · 帆归", seal=84, seal_at="left_below"),
+    # 050 殿前欢·观音山眠松：文楷压方格，九列单行，题压左侧竖列
+    "wenkai_fang": dict(cols_per_row=9, per_line=True, face_set="wenkai",
+                        ink="#32302a", grid="ge", size=132, gap=152, colw=168,
+                        slant=-0.5, stretch=1.0, dry=0.08, title="bottom_center",
+                        note="润泽 书 · 元曲 · 眠松", seal=80, seal_at="right_top"),
     # 049 山坡羊·燕子：志莽行书无格，十一列瘦排，题压左列上
     "zhimang_lie": dict(cols_per_row=11, per_line=True, face_set="zhimang",
                         ink="#23211c", grid=False, size=88, gap=106, colw=114,
@@ -530,7 +535,8 @@ if __name__ == "__main__":
            "046": "xing_lie",
            "047": "xiaowei_shu47",
            "048": "longcang_fang",
-           "049": "zhimang_lie"}
+           "049": "zhimang_lie",
+           "050": "wenkai_fang"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
