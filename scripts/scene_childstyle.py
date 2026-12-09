@@ -248,20 +248,45 @@ def houses(im):
     return im
 
 
-def branch(im, pts, w0, w1, color, alpha=250):
-    """带收锋的枝：沿折线画一条粗细渐变的条。"""
+def crom(pts, steps=26):
+    """Catmull-Rom：把几个控制点拉成顺手的一条弧。"""
+    p = [pts[0]] + list(pts) + [pts[-1]]
+    out = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        for k in range(steps):
+            t = k / steps
+            t2, t3 = t * t, t * t * t
+            out.append((
+                0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t
+                       + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2
+                       + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+                0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t
+                       + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2
+                       + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)))
+    out.append(pts[-1])
+    return out
+
+
+def branch(im, pts, w0, w1, color, alpha=250, steps=26):
+    """带收锋的枝：中轴用样条拉顺，粗细按 0.85 次幂收，接头不顿。"""
+    cl = crom(pts, steps)
+    n = len(cl)
     poly, rev = [], []
-    n = len(pts)
-    for k, q in enumerate(pts):
-        a = pts[max(0, k - 1)]; b = pts[min(n - 1, k + 1)]
+    for k, q in enumerate(cl):
+        a = cl[max(0, k - 1)]; b = cl[min(n - 1, k + 1)]
         dx, dy = b[0] - a[0], b[1] - a[1]
         L = math.hypot(dx, dy) or 1
         nx, ny = -dy / L, dx / L
-        w = w0 + (w1 - w0) * k / (n - 1)
+        t = k / (n - 1)
+        w = w1 + (w0 - w1) * (1 - t) ** 0.85
         poly.append((q[0] + nx * w, q[1] + ny * w))
         rev.append((q[0] - nx * w, q[1] - ny * w))
-    fill(im, _jpoly(poly + rev[::-1], 1.8, 6), color, amp=1.5, grain=0.2, alpha=alpha)
-    line(im, poly, w=2.4, tone=(68, 50, 36), alpha=190, passes=1, jit=1.6)
+    fill(im, _jpoly(poly + rev[::-1], 1.6, 6), color, amp=1.3, grain=0.2, alpha=alpha)
+    # 一侧的暗边：光从左上来，右下压一道
+    shade = [(q[0] + (q[1] - cl[max(0, k - 1)][1]) * 0, q[1]) for k, q in
+             enumerate([(p[0] + 2, p[1] + 2) for p in cl])]
+    line(im, shade, w=2.0, tone=(72, 54, 40), alpha=120, passes=1, jit=1.4)
     return im
 
 
@@ -271,41 +296,53 @@ def leaf_cluster(im, x, y, n=6, r=7):
             r=r, n=5, alpha=240)
 
 
+def twig(im, x, y, ang, L, w=1.8, color=(84, 62, 42)):
+    ex, ey = x + L * math.cos(ang), y + L * math.sin(ang)
+    branch(im, [(x, y), ((x + ex) / 2 + R.uniform(-6, 6), (y + ey) / 2 + R.uniform(-6, 6)),
+                (ex, ey)], w, 0.7, color, steps=14)
+    return ex, ey
+
+
 def tree(im):
     x, y = 306, 1244
-    trunk = [(x, y), (x - 4, y - 130), (x + 12, y - 250), (x - 2, y - 350),
-             (x + 8, y - 420)]
-    branch(im, trunk, 13, 5, TREE, alpha=252)
-    for dx, dy in [(-58, 14), (62, 12), (-84, 30)]:
-        branch(im, [(x + dx * 0.35, y - 6), (x + dx, y + dy)], 6, 1.5, (92, 70, 50))
-    # 树皮：几道短竖
-    for _ in range(9):
-        px = x + R.uniform(-18, 30); py = y - R.uniform(40, 400)
-        line(im, [(px, py), (px + R.uniform(-3, 5), py - R.uniform(26, 54))],
-             w=2.0, tone=(72, 54, 40), alpha=110, passes=1, jit=2)
-    br = [[(x + 10, y - 402), (x + 82, y - 444), (x + 148, y - 486)],
-          [(x + 4, y - 344), (x + 86, y - 320), (x + 152, y - 352), (x + 196, y - 332)],
-          [(x - 2, y - 286), (x - 78, y - 304), (x - 130, y - 346)],
-          [(x, y - 230), (x + 76, y - 210), (x + 130, y - 238)]]
-    for k, b in enumerate(br):
-        branch(im, b, 9 - k * 2, 1.6, (96, 72, 50))
-        # 二级细枝
-        tipx, tipy = b[-1]
-        tw = [(tipx, tipy), (tipx + R.uniform(18, 34), tipy + R.uniform(-26, 6))]
-        line(im, tw, w=1.8, tone=(84, 62, 42), alpha=200, passes=1, jit=1.8)
-        leaf_cluster(im, tipx + 4, tipy - 4, n=5, r=6)
-        if len(b) > 3:
-            midx, midy = b[2]
-            line(im, [(midx, midy), (midx + 8, midy - 26)], w=1.6,
-                 tone=(84, 62, 42), alpha=190, passes=1)
-            leaf_cluster(im, midx + 6, midy - 26, n=4, r=5)
-    # 枯藤垂下
-    for i in range(6):
-        px = x + R.uniform(-20, 150); py = y - R.uniform(300, 410)
-        L = R.uniform(56, 104)
-        curl = [(px, py), (px + 12, py + L * 0.36), (px - 10, py + L * 0.68),
-                (px + 6, py + L), (px - 6, py + L * 1.12)]
-        line(im, curl, w=2.0, tone=(84, 64, 46), alpha=200, passes=1, jit=2.6)
+    trunk = [(x, y), (x - 6, y - 120), (x + 14, y - 236), (x + 2, y - 340),
+             (x + 12, y - 410)]
+    branch(im, trunk, 13, 6.5, TREE, alpha=252, steps=30)
+    for dx, dy in [(-58, 8), (64, 6), (-82, 22)]:
+        branch(im, [(x + dx * 0.4, y - 8), (x + dx, y + dy)], 6, 1.2, (92, 70, 50))
+    # 两主枝：一向右上、一向左上，皆是弧不是折
+    mainA = [(x + 10, y - 396), (x + 78, y - 424), (x + 136, y - 462), (x + 176, y - 500)]
+    mainB = [(x + 2, y - 332), (x + 70, y - 316), (x + 136, y - 336), (x + 178, y - 322)]
+    mainC = [(x - 4, y - 268), (x - 72, y - 288), (x - 118, y - 322)]
+    mainD = [(x, y - 214), (x + 68, y - 196), (x + 118, y - 220)]
+    for k, b in enumerate([mainA, mainB, mainC, mainD]):
+        branch(im, b, 8.5 - k * 1.8, 1.4, (96, 72, 50), steps=22)
+    # 二级枝：从梢上挑，细而不乱
+    for (tx, ty), base_ang in [((176, 500 + 306 - 306), 0)]:
+        pass
+    tips = [(x + 176, y - 500), (x + 178, y - 322), (x - 118, y - 322),
+            (x + 118, y - 220), (x + 136, y - 462), (x + 136, y - 336)]
+    for i, (tx, ty) in enumerate(tips):
+        ang = -1.35 if i % 2 == 0 else -2.5
+        ex, ey = twig(im, tx, ty, ang, R.uniform(34, 52), w=2.0)
+        leaf_cluster(im, ex, ey, n=4, r=5)
+    # 枝中侧出的小杈
+    for bx, by, ang in [(x + 78, y - 424, -1.1), (x + 70, y - 316, -2.5),
+                        (x - 72, y - 288, -2.9), (x + 68, y - 196, -1.9)]:
+        ex, ey = twig(im, bx, by, ang, R.uniform(26, 40), w=1.5)
+        leaf_cluster(im, ex, ey, n=3, r=4)
+    # 树皮
+    for _ in range(10):
+        px = x + R.uniform(-16, 28); py = y - R.uniform(40, 390)
+        line(im, [(px, py), (px + R.uniform(-3, 5), py - R.uniform(24, 50))],
+             w=1.8, tone=(72, 54, 40), alpha=110, passes=1, jit=2)
+    # 枯藤：垂下来的圈，钩在枝上
+    for i in range(5):
+        px = x + R.uniform(40, 150); py = y - R.uniform(300, 420)
+        L = R.uniform(58, 100)
+        curl = [(px, py), (px + 10, py + L * 0.32), (px - 8, py + L * 0.62),
+                (px + 5, py + L * 0.9), (px - 5, py + L * 1.04)]
+        line(im, curl, w=1.9, tone=(84, 64, 46), alpha=200, passes=1, jit=2.4)
     return im
 
 
@@ -335,40 +372,57 @@ def road(im):
     return im
 
 
+def ell(cx, cy, rx, ry, n=22, squash_bottom=1.0):
+    return [(cx + rx * math.cos(a),
+             cy + ry * math.sin(a) * (squash_bottom if math.sin(a) > 0 else 1.0))
+            for a in [i * 2 * math.pi / n for i in range(n)]]
+
+
 def horse(im, x=580, y=1546):
-    body_pts = [(x - 42, y - 96), (x - 10, y - 112), (x + 26, y - 110),
-                (x + 48, y - 90), (x + 44, y - 62), (x + 10, y - 48),
-                (x - 28, y - 52), (x - 48, y - 72)]
-    fill(im, body_pts, (206, 182, 148), amp=2, grain=0.18)
-    line(im, body_pts + [body_pts[0]], w=3.4)
-    line(im, [(x + 36, y - 104), (x + 50, y - 156), (x + 76, y - 172)], w=3.4)
-    fill(im, [(x + 42, y - 150), (x + 88, y - 178), (x + 94, y - 152),
-              (x + 46, y - 124)], (214, 190, 154), amp=2)
-    line(im, [(x + 42, y - 150), (x + 88, y - 178), (x + 94, y - 152),
-              (x + 46, y - 124)], w=3.0)
-    line(im, [(x + 82, y - 176), (x + 88, y - 196)], w=2.6)
-    line(im, [(x + 48, y - 152), (x + 44, y - 128)], w=3.0, tone=(120, 92, 62), alpha=180)
-    for dx in (-30, -14, 14, 30):
-        line(im, [(x + dx, y - 58), (x + dx, y - 16), (x + dx, y + 8)],
-             w=2.6, tone=(120, 96, 68), jit=1.0)
-    line(im, [(x - 46, y - 94), (x - 74, y - 72), (x - 78, y - 34)],
-         w=3.2, tone=(118, 92, 64), alpha=210)
-    rx, ry = x - 6, y - 124
-    fill(im, [(rx - 20, ry + 32), (rx + 20, ry + 32), (rx + 15, ry - 2),
-              (rx - 15, ry - 2)], CLOAK, amp=1.8)
-    line(im, [(rx - 20, ry + 32), (rx + 20, ry + 32), (rx + 15, ry - 2),
-              (rx - 15, ry - 2), (rx - 20, ry + 32)], w=2.8)
-    ring(im, rx, ry - 18, 12, w=2.8, tone=(96, 88, 72))
-    fill(im, [(rx - 11, ry - 20), (rx + 11, ry - 20), (rx + 11, ry - 6),
-              (rx - 11, ry - 6)], (238, 212, 182), amp=1.2)
-    ring(im, rx, ry - 18, 12, w=2.6)
-    # 围巾：两条细带被西风扯直
-    line(im, [(rx + 8, ry - 10), (rx + 44, ry - 18), (rx + 72, ry - 8)],
-         w=2.6, tone=(160, 66, 56), passes=1, jit=1.4)
-    line(im, [(rx + 8, ry - 6), (rx + 38, ry - 2), (rx + 66, ry + 6)],
-         w=2.2, tone=(204, 96, 82), passes=1, jit=1.4)
+    """瘦马：圆肚、短颈、细腿、小骑者，背向天涯。"""
+    body = ell(x - 2, y - 78, 49, 29, 22, 0.92)
+    fill(im, body, (206, 182, 148), amp=2, grain=0.18)
+    line(im, body + [body[0]], w=2.6)
+    branch(im, [(x + 36, y - 94), (x + 46, y - 108), (x + 52, y - 118)],
+           11, 8, (204, 180, 146), steps=12)
+    head = ell(x + 58, y - 126, 16, 11, 18, 0.95)
+    fill(im, head, (212, 188, 154), amp=1.6, grain=0.18)
+    line(im, head + [head[0]], w=2.8)
+    line(im, [(x + 64, y - 134), (x + 68, y - 148)], w=2.2)
+    line(im, [(x + 70, y - 133), (x + 74, y - 146)], w=1.8)
+    fill(im, ell(x + 71, y - 123, 4, 3, 10), (190, 164, 132), amp=1)
+    for t in (0.15, 0.4, 0.65, 0.85):
+        px = x + 34 + 18 * t; py = y - 94 - 24 * t
+        line(im, [(px, py), (px - 4, py + 8)], w=2.0, tone=(110, 84, 58),
+             alpha=170, passes=1, jit=1.0)
+    for dx, back in [(-28, 0), (-12, -2), (14, 2), (30, 0)]:
+        line(im, [(x + dx, y - 60), (x + dx + back, y - 30), (x + dx + back, y + 4)],
+             w=2.4, tone=(120, 96, 68), jit=1.0)
+        line(im, [(x + dx + back - 4, y + 4), (x + dx + back + 4, y + 4)],
+             w=2.2, tone=(96, 76, 54), passes=1)
+    line(im, [(x - 48, y - 78), (x - 64, y - 64), (x - 76, y - 40)],
+         w=3.2, tone=(118, 92, 64), alpha=215)
+    line(im, [(x - 48, y - 72), (x - 60, y - 52), (x - 68, y - 30)],
+         w=2.2, tone=(118, 92, 64), alpha=185, passes=1)
+    # 鞍布
+    fill(im, [(x - 24, y - 94), (x + 14, y - 96), (x + 12, y - 80),
+              (x - 22, y - 78)], (172, 82, 66), amp=1.4, alpha=225)
+    # 骑者：小身子、前倾、围巾一条
+    rx, ry = x - 8, y - 100
+    fill(im, [(rx - 13, ry + 18), (rx + 13, ry + 16), (rx + 9, ry - 4),
+              (rx - 10, ry - 5)], CLOAK, amp=1.4)
+    line(im, [(rx - 13, ry + 18), (rx + 13, ry + 16), (rx + 9, ry - 4),
+              (rx - 10, ry - 5), (rx - 13, ry + 18)], w=2.4)
+    fill(im, ell(rx, ry - 14, 8, 8, 16), (238, 212, 182), amp=1)
+    ring(im, rx, ry - 14, 8.5, w=2.2, tone=(96, 88, 72))
+    line(im, [(rx + 6, ry - 10), (rx + 28, ry - 20), (rx + 46, ry - 16)],
+         w=2.2, tone=(176, 74, 62), passes=1, jit=1.2)
+    line(im, [(rx + 6, ry - 6), (rx + 24, ry), (rx + 40, ry + 4)],
+         w=1.7, tone=(204, 96, 82), passes=1, jit=1.2)
+    line(im, [(rx + 9, ry - 2), (x + 40, y - 106), (x + 52, y - 120)],
+         w=1.4, tone=(96, 76, 56), alpha=190, passes=1, jit=1.0)
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(lay).ellipse([x - 86, y + 2, x + 92, y + 26], fill=(96, 78, 56, 62))
+    ImageDraw.Draw(lay).ellipse([x - 80, y + 2, x + 80, y + 20], fill=(96, 78, 56, 60))
     im = Image.alpha_composite(im.convert("RGBA"),
                                lay.filter(ImageFilter.GaussianBlur(6))).convert("RGB")
     return im
