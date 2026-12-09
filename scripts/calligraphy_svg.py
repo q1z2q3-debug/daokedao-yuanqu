@@ -33,6 +33,10 @@ STYLES = {
     "li_kai": dict(face="kai", ink="#1d2a33", grid=False, size=96, gap=112,
                    colw=150, slant=-0.4, stretch=1.18, dry=0.38, title="bottom_right",
                    note="润泽 书 · 元曲 · 冬", seal=78, seal_at="right_top"),
+    # 005 即事：方笔、纵长、无栏、题头压左下，款改右列
+    "zhuang_kai": dict(face="kai", ink="#33251c", grid=False, size=100, gap=116,
+                       colw=128, slant=-2.2, stretch=0.94, dry=0.12, title="bottom_left",
+                       note="润泽 书 · 元曲 · 即事", seal=86, seal_at="right_top"),
 }
 
 
@@ -142,6 +146,11 @@ def build(title, lines, out, style):
         tx = W - 70
         for i, ch in enumerate(title):
             emit(ch, tx, 100 + i * 48, 42, faces_=kai)
+    elif mode == "bottom_left":
+        hx = 60
+        for ch in title:
+            emit(ch, hx, H - 96, 48, faces_=xing)
+            hx += 54
     elif mode == "bottom_right":
         n = len(title)
         hx = W - 34 - n * 52
@@ -157,12 +166,16 @@ def build(title, lines, out, style):
 
     note, nx = st["note"], 76
     ny0 = TOP + 60
-    if st["title"] == "bottom_right":
+    if st["title"] in ("bottom_right", "bottom_left"):
         ny0 = 60
+    if st["title"] == "bottom_left":
+        nx = W - 92
     for i, ch in enumerate(note):
         emit(ch, nx, ny0 + i * 32, 25, fill="#544a3e", faces_=kai)
     seal_w = st["seal"]
-    if st["seal_at"] == "right_top" and st["title"] == "bottom_right":
+    if st["title"] == "bottom_left":
+        sx, sy = 62, H - 238
+    elif st["seal_at"] == "right_top" and st["title"] == "bottom_right":
         sx, sy = W - 128, H - 250
     elif st["seal_at"] == "right_top":
         sx, sy = W - 156, 62
@@ -181,7 +194,8 @@ if __name__ == "__main__":
     spec = importlib.util.spec_from_file_location("d1", os.path.join(ROOT, "scripts", "data_001_020.py"))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     which = sys.argv[1:] or ["001", "002", "003"]
-    per = {"001": "xing_yan", "002": "kai_shu", "003": "xing_mild", "004": "li_kai"}
+    per = {"001": "xing_yan", "002": "kai_shu", "003": "xing_mild", "004": "li_kai",
+           "005": "zhuang_kai"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
