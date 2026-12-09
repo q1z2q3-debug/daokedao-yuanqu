@@ -82,6 +82,11 @@ STYLES = {
                          grid="heng", size=98, gap=126, colw=146, slant=-1.2,
                          stretch=1.0, dry=0.16, title="right_col",
                          note="润泽 书 · 元曲 · 饮", seal=80, seal_at="left_below"),
+    # 032 蟾宫曲·叹世：文楷大字无格，句短气长，题压右腰偏下
+    "wenkai_da": dict(cols_per_row=6, face_set="wenkai", ink="#2c2620",
+                      grid=False, size=110, gap=142, colw=182, slant=-1.8,
+                      stretch=1.0, dry=0.14, title="right_low",
+                      note="润泽 书 · 元曲 · 叹世", seal=84, seal_at="left_below"),
     # 022 人月圆·山中书事：龙藏行书压横竹简，字稍散，题压左上
     "longcang_heng": dict(cols_per_row=6, per_line=True, face_set="longcang", ink="#3a322e",
                           grid="heng", size=90, gap=122, colw=134, slant=-3.2,
@@ -422,7 +427,8 @@ if __name__ == "__main__":
            "028": "wenkai_hang",
            "029": "longcang_da",
            "030": "mashan_heng",
-           "031": "xiaowei_hang"}
+           "031": "xiaowei_hang",
+           "032": "wenkai_da"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
