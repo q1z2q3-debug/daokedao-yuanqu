@@ -37,6 +37,10 @@ STYLES = {
     "longcang_hang": dict(face_set="longcang", ink="#2c2a24", grid=False, size=84, gap=98,
                           colw=116, slant=-2.6, stretch=1.02, dry=0.24, title="top_right",
                           note="润泽 书 · 元曲 · 大德歌春", seal=80, seal_at="left_below"),
+    # 009 大德歌·夏：清楷（站酷小薇）压方格界格，题头居中上，墨偏黛
+    "xiao_wei_ge": dict(face_set="xiaowei", ink="#20242c", grid="ge", size=90, gap=106,
+                        colw=126, slant=0.7, stretch=1.0, dry=0.10, title="center_top",
+                        note="润泽 书 · 元曲 · 大德歌夏", seal=90, seal_at="left_below"),
     # 007 离愁：瘦长、行距最宽、留白最多；题名起右列半腰
     "shou_jin": dict(face="kai", ink="#3a3026", grid=False, size=88, gap=132,
                      colw=112, slant=-0.8, stretch=0.88, dry=0.26, title="right_low",
@@ -143,6 +147,18 @@ def build(title, lines, out, style):
                 parts.append(f'<line x1="{ML - 24}" y1="{yy}" x2="{ML + ncol * COLW + 24}" '
                              f'y2="{yy}" stroke="{GRID}" stroke-width="1"/>')
                 yy += SIZE + st["gap"] * 0.22
+        elif st["grid"] == "ge":
+            y1 = ytop + TOP - 4
+            y2 = ytop + TOP + maxch * GAP + 4
+            for i in range(ncol + 1):
+                x = ML + i * COLW
+                parts.append(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" '
+                             f'stroke="{GRID}" stroke-width="1"/>')
+            yy = y1
+            while yy <= y2:
+                parts.append(f'<line x1="{ML}" y1="{yy}" x2="{ML + ncol * COLW}" '
+                             f'y2="{yy}" stroke="{GRID}" stroke-width="1.2" opacity="0.9"/>')
+                yy += GAP
         elif st["grid"]:
             for i in range(ncol + 1):
                 x = ML + i * COLW
@@ -231,7 +247,8 @@ if __name__ == "__main__":
     which = sys.argv[1:] or ["001", "002", "003"]
     per = {"001": "xing_yan", "002": "kai_shu", "003": "xing_mild", "004": "li_kai",
            "005": "zhuang_kai", "006": "zhuan_kai", "007": "shou_jin",
-           "008": "longcang_hang"}
+           "008": "longcang_hang",
+           "009": "xiao_wei_ge"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
