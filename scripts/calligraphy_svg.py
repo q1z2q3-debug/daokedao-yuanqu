@@ -37,6 +37,10 @@ STYLES = {
     "longcang_hang": dict(face_set="longcang", ink="#2c2a24", grid=False, size=84, gap=98,
                           colw=116, slant=-2.6, stretch=1.02, dry=0.24, title="top_right",
                           note="润泽 书 · 元曲 · 大德歌春", seal=80, seal_at="left_below"),
+    # 017 十二月过尧民歌·别情：龙藏行书压方格，题压右下
+    "longcang_ge": dict(cols_per_row=12, face_set="longcang", ink="#3a3230", grid="ge", size=63, gap=88,
+                        colw=104, slant=-3.0, stretch=0.99, dry=0.26, title="bottom_right",
+                        note="润泽 书 · 元曲 · 别情", seal=82, seal_at="left_below"),
     # 016 沉醉东风·送别：文楷无格，题竖列起左上角，款在右列，印压左下
     "wenkai_kai": dict(face_set="wenkai", ink="#3b3230", grid=False, size=92, gap=120,
                        colw=136, slant=-1.6, stretch=1.0, dry=0.22, title="top_left_col",
@@ -96,7 +100,7 @@ def build(title, lines, out, style):
     SIZE, GAP, COLW = st["size"], st["gap"], st["colw"]
     TOP, ML, MR = 190, 220, 200
     ROW_GAP = 100
-    COLS_PER_ROW = 7
+    COLS_PER_ROW = int(st.get("cols_per_row", 7))
     rnd = random.Random(sum(ord(c) for c in title))
 
     f_x, f_k = Face(F_XING), Face(F_KAI)
@@ -327,7 +331,8 @@ if __name__ == "__main__":
            "013": "zhimang_top",
            "014": "kai_shuang",
            "015": "xiaowei_heng",
-           "016": "wenkai_kai"}
+           "016": "wenkai_kai",
+           "017": "longcang_ge"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
