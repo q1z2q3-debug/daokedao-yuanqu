@@ -11,7 +11,7 @@
 输出：图/书法-第NNN课.svg、docs/img/shufaNNN.svg
 """
 import os, re, sys, importlib.util, random
-from sealkit import Face, F_XING, F_KAI, seal_svg
+from sealkit import Face, F_XING, F_KAI, seal_svg, FACES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAPER = "#f4ecda"
@@ -33,6 +33,10 @@ STYLES = {
     "li_kai": dict(face="kai", ink="#1d2a33", grid=False, size=96, gap=112,
                    colw=150, slant=-0.4, stretch=1.18, dry=0.38, title="bottom_right",
                    note="润泽 书 · 元曲 · 冬", seal=78, seal_at="right_top"),
+    # 008 大德歌·春：长撇行书（龙藏），竖排密行、题头压右上、落款起左
+    "longcang_hang": dict(face_set="longcang", ink="#2c2a24", grid=False, size=84, gap=98,
+                          colw=116, slant=-2.6, stretch=1.02, dry=0.24, title="top_right",
+                          note="润泽 书 · 元曲 · 大德歌春", seal=80, seal_at="left_below"),
     # 007 离愁：瘦长、行距最宽、留白最多；题名起右列半腰
     "shou_jin": dict(face="kai", ink="#3a3026", grid=False, size=88, gap=132,
                      colw=112, slant=-0.8, stretch=0.88, dry=0.26, title="right_low",
@@ -64,7 +68,11 @@ def build(title, lines, out, style):
     rnd = random.Random(sum(ord(c) for c in title))
 
     f_x, f_k = Face(F_XING), Face(F_KAI)
-    faces = (f_x, f_k) if st["face"] == "xing" else (f_k, f_x)
+    face_set = st.get("face_set")
+    if face_set:
+        faces = tuple(Face(p) for p in FACES[face_set])
+    else:
+        faces = (f_x, f_k) if st["face"] == "xing" else (f_k, f_x)
 
     clauses = [c for c in re.split(r"[，。？！；]", "".join(lines)) if c.strip()]
     cols, cur = [], ""
@@ -222,7 +230,8 @@ if __name__ == "__main__":
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     which = sys.argv[1:] or ["001", "002", "003"]
     per = {"001": "xing_yan", "002": "kai_shu", "003": "xing_mild", "004": "li_kai",
-           "005": "zhuang_kai", "006": "zhuan_kai", "007": "shou_jin"}
+           "005": "zhuang_kai", "006": "zhuan_kai", "007": "shou_jin",
+           "008": "longcang_hang"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:

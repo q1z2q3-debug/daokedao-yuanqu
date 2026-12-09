@@ -16,6 +16,24 @@ F_KAI = os.path.join(ROOT, "assets", "fonts", "MaShanZheng-Regular.ttf")  # 毛�
 # 公开库暂不外嵌；用开源毛笔行楷代，得正版文件后改这一行即可。
 F_SEAL = os.path.join(ROOT, "assets", "fonts", "MaShanZheng-Regular.ttf")
 
+# 开源毛笔字库（全数 OFL；已逐字核过本卷 135 字，无缺）
+F_CAO = os.path.join(ROOT, "assets", "fonts", "LiuJianMaoCao-Regular.ttf")   # 刘建毛草：狂草
+F_LONG = os.path.join(ROOT, "assets", "fonts", "LongCang-Regular.ttf")       # 龙藏：长撇行书
+F_MASHAN = F_KAI                                                            # 马善政：毛笔楷
+F_ZHIMANG = F_XING                                                          # 志莽：行书
+F_XIAOWEI = os.path.join(ROOT, "assets", "fonts", "ZCOOLXiaoWei-Regular.ttf")  # 站酷小薇：清楷
+F_WENKAI = os.path.join(ROOT, "assets", "fonts", "LXGWWenKai-Regular.ttf")     # 霞鹜文楷：书体楷
+
+# 一书一体：字体名 → (主字体, 回退)
+FACES = {
+    "zhimang": (F_ZHIMANG, F_MASHAN),
+    "mashan": (F_MASHAN, F_ZHIMANG),
+    "maocao": (F_CAO, F_MASHAN),
+    "longcang": (F_LONG, F_MASHAN),
+    "xiaowei": (F_XIAOWEI, F_MASHAN),
+    "wenkai": (F_WENKAI, F_MASHAN),
+}
+
 SEAL_RED = "#9e3b28"
 
 
