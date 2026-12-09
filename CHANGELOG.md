@@ -98,3 +98,4 @@
 - 001《天净沙·秋思》落地：课页、主图 1328×1776、书法栏 SVG；人马笔法自宋词卷移入 `paint_yuanqu.py`。
 - 构建链承宋词卷：`build_songci.py`／`build_toc.py`／`embed_fonts.py`／`calligraphy_svg.py`。
 VERSION 0.1.53 第051课 四块玉·马嵬坡
+VERSION 0.1.54 第052课 山坡羊·闺思
