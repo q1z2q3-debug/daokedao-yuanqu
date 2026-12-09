@@ -99,3 +99,4 @@
 - 构建链承宋词卷：`build_songci.py`／`build_toc.py`／`embed_fonts.py`／`calligraphy_svg.py`。
 VERSION 0.1.53 第051课 四块玉·马嵬坡
 VERSION 0.1.54 第052课 山坡羊·闺思
+VERSION 0.1.55 第053课 梧叶儿·春思
