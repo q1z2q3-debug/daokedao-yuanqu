@@ -1,38 +1,59 @@
 # -*- coding: utf-8 -*-
-"""宋词卷 · 书法栏（矢量 SVG）：竖排右起，乌丝栏，印为共用印样。
+"""元曲卷 · 书法栏（矢量 SVG）：一课一体，不作复写。
 
-- 一列≤12字，长调每行七列回行，避免整篇缩成一条细长条；
-- 笔画取自开源书法字体（志莽行书，缺字回退马善政毛笔楷），是字体笔画，不是名家手迹；
-- 印用 assets/seal.svg 同一份矢量印样（sealkit.seal_svg）。
+一要：**一章一书法**，同一课不再出第二份。
+二要：**课与课不复写** —— 书体、墨色、界格、题头、落款、印位，逐课换；
+      尤其同曲牌（天净沙·秋思／秋／春）三课，题头三种排法，不许撞版。
+三要：**以毛笔状态为主** —— 笔画用开源毛笔字体（志莽行书／马善政毛笔楷）
+      取轮廓，再加墨边（涨墨）、飞白（干笔断处）、行气（整列微倾），
+      不做宋体式的干净排版。所出仍是矢量，字是字体笔画，不冒充名家手迹。
 
 输出：图/书法-第NNN课.svg、docs/img/shufaNNN.svg
 """
-import os, re, sys, importlib.util
+import os, re, sys, importlib.util, random
 from sealkit import Face, F_XING, F_KAI, seal_svg
 
-def _mark_inner():
-    """取标（叶）的矢量内容，供书法栏名下载用。"""
-    p = os.path.join(ROOT, 'assets', 'mark.svg')
-    svg = open(p, encoding='utf-8').read()
-    return svg[svg.index('>') + 1: svg.rindex('</svg>')]
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INK = "#231f1c"
-PAPER = "#f3ecdc"
-GRID = "#c9bba2"
+PAPER = "#f4ecda"
+GRID = "#cbbca1"
 
-SIZE, GAP, COLW = 92, 106, 128
-TOP, ML, MR = 168, 214, 190
-ROW_GAP = 96
-COLS_PER_ROW = 7
+# 一课一体：face 书体，ink 墨色，grid 界格，size 字径，gap 行距，colw 列宽
+# slant 行气（整列倾角），stretch 字形横展（隶意），dry 飞白强度，title 题头排法
+STYLES = {
+    "xing_yan": dict(face="xing", ink="#241f1b", grid=True, size=92, gap=106,
+                     colw=128, slant=-3.2, stretch=1.0, dry=0.30, title="left_top",
+                     note="润泽 书 · 元曲 · 秋思", seal=94, seal_at="left_below"),
+    "kai_shu": dict(face="kai", ink="#2b231b", grid=False, size=104, gap=118,
+                    colw=146, slant=-1.0, stretch=1.06, dry=0.18, title="right_col",
+                    note="润泽 书 · 元曲 · 秋", seal=84, seal_at="left_below"),
+    "xing_mild": dict(face="xing", ink="#2f3a34", grid=False, size=86, gap=100,
+                      colw=120, slant=-1.8, stretch=1.0, dry=0.42, title="center_top",
+                      note="润泽 书 · 元曲 · 春", seal=112, seal_at="right_top"),
+}
 
 
-def build(title, lines, out, colmax=12):
+def seal_inner(size=100):
+    """朱文印（润泽二字），取 seal_svg 的内层，按需缩放。"""
+    svg = seal_svg(size)
+    return svg[svg.index('>') + 1:svg.rindex('</svg>')], size
+
+
+def build(title, lines, out, style):
+    st = STYLES[style] if isinstance(style, str) else style
+    ink, paper = st["ink"], PAPER
+    SIZE, GAP, COLW = st["size"], st["gap"], st["colw"]
+    TOP, ML, MR = 190, 220, 200
+    ROW_GAP = 100
+    COLS_PER_ROW = 7
+    rnd = random.Random(sum(ord(c) for c in title))
+
     f_x, f_k = Face(F_XING), Face(F_KAI)
+    faces = (f_x, f_k) if st["face"] == "xing" else (f_k, f_x)
+
     clauses = [c for c in re.split(r"[，。？！；]", "".join(lines)) if c.strip()]
     cols, cur = [], ""
     for c in clauses:
-        if cur and len(cur) + len(c) > colmax:
+        if cur and len(cur) + len(c) > 12:
             cols.append(cur); cur = c
         else:
             cur += c
@@ -42,64 +63,103 @@ def build(title, lines, out, colmax=12):
     rows = [cols[i:i + COLS_PER_ROW] for i in range(0, len(cols), COLS_PER_ROW)]
     ncol = max(len(r) for r in rows)
     W = ML + ncol * COLW + MR
-    rowh = [max(len(c) for c in r) * GAP + TOP + 96 for r in rows]
-    H = sum(rowh) + ROW_GAP * (len(rows) - 1) + 90
+    rowh = [max(len(c) for c in r) * GAP + TOP + 140 for r in rows]
+    H = sum(rowh) + ROW_GAP * (len(rows) - 1) + 96
 
-    parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-        f'role="img" aria-label="{title} 行书写本">',
-        f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
-    ]
-    for y in range(0, H, 26):
-        parts.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="#efe6d4" stroke-width="1"/>')
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+             f'viewBox="0 0 {W} {H}" role="img" aria-label="{title} 毛笔书写本">',
+             f'<rect width="{W}" height="{H}" fill="{paper}"/>']
+    for y in range(0, H, 24):
+        parts.append(f'<line x1="0" y1="{y}" x2="{W}" y2="{y}" '
+                     f'stroke="#eee4d0" stroke-width="1"/>')
 
-    def place(ch, cx, cy, box, fill=INK, faces=None):
+    glyph_id = [0]
+
+    def emit(ch, cx, cy, box, fill=None, faces_=None):
         r = None
-        for ff in (faces or (f_x, f_k)):
+        for ff in (faces_ or faces):
             r = ff.sk(ch)
             if r:
                 break
         if not r:
-            return False
+            return
         d, bb, adv = r
         k = box / max(bb[2] - bb[0], bb[3] - bb[1])
         gx, gy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
-        # 字体坐标 y 向上，SVG y 向下，故用负的纵向缩放
-        parts.append(f'<path d="{d}" fill="{fill}" transform="translate({cx - gx * k:.2f},{cy + gy * k:.2f}) '
-                     f'scale({k:.4f},{-k:.4f})"/>')
-        return True
+        col = fill or ink
+        tr = (f'translate({cx - gx * k * st["stretch"]:.2f},{cy + gy * k:.2f}) '
+              f'skewX({st["slant"]}) scale({k * st["stretch"]:.4f},{-k:.4f})')
+        gid = f"g{glyph_id[0]}"; glyph_id[0] += 1
+        parts.append(f'<g transform="{tr}">')
+        parts.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="4" '
+                     f'stroke-opacity="0.10"/>')
+        parts.append(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="1.6" '
+                     f'stroke-opacity="0.22"/>')
+        parts.append(f'<path d="{d}" fill="{col}"/>')
+        if st["dry"] > 0:
+            parts.append(f'<clipPath id="{gid}"><path d="{d}"/></clipPath>')
+            parts.append(f'<g clip-path="url(#{gid})">')
+            for _ in range(3):
+                x1 = bb[0] + rnd.uniform(0.1, 0.8) * (bb[2] - bb[0])
+                y1 = bb[1] + rnd.uniform(0.1, 0.9) * (bb[3] - bb[1])
+                parts.append(f'<path d="M{x1:.0f} {y1:.0f} l{rnd.uniform(120, 300):.0f} '
+                             f'{rnd.uniform(-40, 40):.0f}" stroke="{paper}" '
+                             f'stroke-width="{rnd.uniform(9, 18):.0f}" '
+                             f'opacity="{st["dry"] * 0.24:.2f}"/>')
+            parts.append("</g>")
+        parts.append("</g>")
 
     ytop = 0
     for ri, r in enumerate(rows):
         maxch = max(len(c) for c in r)
-        y1, y2 = ytop + TOP - 44, ytop + TOP + maxch * GAP + 40
-        for i in range(ncol + 1):
-            x = ML + i * COLW
-            parts.append(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" stroke="{GRID}" stroke-width="1"/>')
+        y1, y2 = ytop + TOP - 46, ytop + TOP + maxch * GAP + 42
+        if st["grid"]:
+            for i in range(ncol + 1):
+                x = ML + i * COLW
+                parts.append(f'<line x1="{x}" y1="{y1}" x2="{x}" y2="{y2}" '
+                             f'stroke="{GRID}" stroke-width="1"/>')
         for i, c in enumerate(r):
             idx = ncol - 1 - i
             cx = ML + idx * COLW + COLW / 2
             for j, ch in enumerate(c):
-                place(ch, cx, ytop + TOP + j * GAP + SIZE / 2, SIZE)
-        ytop += rowh[ri] + ROW_GAP
+                emit(ch, cx, ytop + TOP + j * GAP + SIZE / 2, SIZE)
 
-    # 词头（首行左上）
-    hx, hy = 44, TOP - 96
-    for ch in title.split("·")[0]:
-        place(ch, hx, hy, 40, faces=(f_k, f_x))
-        hx += 46
+    mode = st["title"]
+    kai = (Face(F_KAI),)
+    xing = (Face(F_XING),)
+    if mode == "left_top":
+        hx, hy = 48, TOP - 110
+        for ch in title.split("·")[0]:
+            emit(ch, hx, hy, 44, faces_=kai)
+            hx += 48
+        for i, ch in enumerate(title.split("·")[1].strip()):
+            emit(ch, 48, hy + 56 + i * 40, 34, faces_=xing)
+    elif mode == "right_col":
+        tx = W - 70
+        for i, ch in enumerate(title):
+            emit(ch, tx, 100 + i * 48, 42, faces_=kai)
+    else:
+        chars = list(title)
+        hx = (W - len(chars) * 64) / 2 + 30
+        for ch in chars:
+            emit(ch, hx, 100, 54, faces_=xing)
+            hx += 64
 
-    # 落款与共用印（首行左，名下载印）
-    note = "润泽 书 · 道可道之宋词"
-    nx, ny0 = 74, TOP + 70
+    note, nx = st["note"], 76
+    ny0 = TOP + 60
     for i, ch in enumerate(note):
-        place(ch, nx, ny0 + i * 34, 26, fill="#5d5347", faces=(f_k,))
-    seal_w = 94
-    parts.append(f'<g transform="translate({74 - 50 * seal_w/100:.2f},{ny0 + len(note) * 34 + 16}) scale({seal_w/100:.4f})">{_mark_inner()}</g>')
+        emit(ch, nx, ny0 + i * 32, 25, fill="#544a3e", faces_=kai)
+    seal_w = st["seal"]
+    if st["seal_at"] == "right_top":
+        sx, sy = W - 156, 62
+    else:
+        sx, sy = nx - 50 * seal_w / 100, ny0 + len(note) * 32 + 18
+    inner, base = seal_inner(int(seal_w))
+    parts.append(f'<g transform="translate({sx:.2f},{sy:.2f}) scale({seal_w/base:.4f})">'
+                 f'{inner}</g>')
 
     parts.append("</svg>")
-    svg = "\n".join(parts)
-    open(out, "w", encoding="utf-8").write(svg)
+    open(out, "w", encoding="utf-8").write("\n".join(parts))
     return out, (W, H)
 
 
@@ -107,12 +167,14 @@ if __name__ == "__main__":
     spec = importlib.util.spec_from_file_location("d1", os.path.join(ROOT, "scripts", "data_001_020.py"))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     which = sys.argv[1:] or ["001", "002", "003"]
+    per = {"001": "xing_yan", "002": "kai_shu", "003": "xing_mild"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
             continue
+        style = per.get(no, "xing_mild")
         for dst in (os.path.join(ROOT, "图", f"书法-第{no}课.svg"),
                     os.path.join(ROOT, "docs", "img", f"shufa{no}.svg")):
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            p, wh = build(d["title"], d["lines"], dst)
-            print("ok", os.path.basename(p), wh, f"{os.path.getsize(p)//1024}KB")
+            p, wh = build(d["title"], d["lines"], dst, style)
+            print("ok", os.path.basename(p), style, wh, f"{os.path.getsize(p)//1024}KB")
