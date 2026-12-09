@@ -37,6 +37,10 @@ STYLES = {
     "longcang_hang": dict(face_set="longcang", ink="#2c2a24", grid=False, size=84, gap=98,
                           colw=116, slant=-2.6, stretch=1.02, dry=0.24, title="top_right",
                           note="润泽 书 · 元曲 · 大德歌春", seal=80, seal_at="left_below"),
+    # 014 喜春来·春晚：马善政毛笔楷压双线界格，题横排压顶中央，款在右列
+    "kai_shuang": dict(face="kai", ink="#26302e", grid="shuang", size=104, gap=128,
+                       colw=152, slant=-1.0, stretch=1.0, dry=0.16, title="top_center",
+                       note="润泽 书 · 元曲 · 春晚", seal=92, seal_at="right_top"),
     # 013 青哥儿·十二月：志莽行书暖墨、题压右上竖列、印在左下，末句三字留空
     "zhimang_top": dict(face_set="zhimang", ink="#3a2a24", grid=False, size=100, gap=126,
                         colw=148, slant=-3.4, stretch=1.02, dry=0.34, title="right_top_col",
@@ -163,6 +167,13 @@ def build(title, lines, out, style):
                 parts.append(f'<line x1="{ML - 24}" y1="{yy}" x2="{ML + ncol * COLW + 24}" '
                              f'y2="{yy}" stroke="{GRID}" stroke-width="1"/>')
                 yy += SIZE + st["gap"] * 0.22
+        elif st["grid"] == "shuang":
+            for i in range(ncol + 1):
+                x = ML + i * COLW
+                for k in range(2):
+                    xx = x + k * 14
+                    parts.append(f'<line x1="{xx}" y1="{y1}" x2="{xx}" y2="{y2}" '
+                                 f'stroke="#b9ab92" stroke-width="1.4" opacity="0.8"/>')
         elif st["grid"] == "ge":
             y1 = ytop + TOP - 4
             y2 = ytop + TOP + maxch * GAP + 4
@@ -205,6 +216,12 @@ def build(title, lines, out, style):
         y0 = int(H * 0.40)
         for i, ch in enumerate(title):
             emit(ch, tx, y0 + i * 46, 40, faces_=kai)
+    elif mode == "top_center":
+        n = len(title.replace("·", "　"))
+        hx = (W - n * 58) / 2.0
+        for ch in title.replace("·", "　"):
+            emit(ch, hx, 86, 46, faces_=faces)
+            hx += 58
     elif mode == "right_top_col":
         tx = W - 84
         for i, ch in enumerate(title.replace("·", "　")):
@@ -286,7 +303,8 @@ if __name__ == "__main__":
            "010": "wenkai_ye",
            "011": "cao_kuang",
            "012": "mashan_shu",
-           "013": "zhimang_top"}
+           "013": "zhimang_top",
+           "014": "kai_shuang"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
