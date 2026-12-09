@@ -644,6 +644,11 @@ def main():
         print("ok", d["no"], d["title"])
     index_page(lessons)
     print("index:", len(lessons), "课")
+    # 缺图自查：正文主图必须在构建前落盘，否则课页无图
+    missing = [f"{d['no']:03d}" for d in lessons
+               if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(
+                   os.path.abspath(__file__))), "docs", "img", f"lesson{d['no']:03d}.jpg"))]
+    print("缺主图:", "无" if not missing else " ".join(missing))
 
 
 if __name__ == "__main__":
