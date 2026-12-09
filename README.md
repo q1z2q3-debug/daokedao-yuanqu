@@ -24,7 +24,7 @@ book/            选目、母本
 
 ```bash
 python3 scripts/calligraphy_svg.py 001        # 书法栏 → docs/img/shufa001.svg
-python3 scripts/scene_yuanqu.py               # 主图 → 图/第001课.png
+python3 scripts/scene_childstyle.py           # 主图：素描／上色／成片 三段 → 图/第001课-*.png、图/第001课.png
 python3 -c "from PIL import Image; Image.open('图/第001课.png').convert('RGB').save('docs/img/lesson001.jpg',quality=88,optimize=True)"
 python3 scripts/build_songci.py               # 课页与首页
 python3 scripts/build_toc.py                  # 目录
@@ -36,3 +36,4 @@ python3 scripts/embed_fonts.py                # 字形子集
 ## 进度
 
 - 0.1.0：001 天净沙·秋思（页＋主图＋书法栏）；骨架、选目八十课定稿。
+- 0.1.1：001 主图改仿儿童简约画法，出素描、上色、成片三联（`scene_childstyle.py`）。
