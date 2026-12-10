@@ -1,0 +1,7 @@
+# 图片与音频按二进制处理，避免 diff 撑爆；SVG、字体子集仍按文本比对
+*.jpg binary
+*.png binary
+*.mp3 binary
+*.wav binary
+*.woff2 binary
+docs/img/*.svg text diff=svg

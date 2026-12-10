@@ -155,23 +155,21 @@ def audio_for(it):
     if not hits:
         return ""
     try:
-        ver = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip().replace(".", "")
-        ver = ver.lstrip("0") or "0"
+        ver = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
     except Exception:
         ver = "0"
     os.makedirs(os.path.join(ROOT, "docs", "audio"), exist_ok=True)
-    name = f"fulu{it['no']}-v{ver}.mp3"
+    name = f"fulu{it['no']}.mp3"
     shutil.copyfile(hits[0], os.path.join(ROOT, "docs", "audio", name))
     for old in glob.glob(os.path.join(ROOT, "docs", "audio", f"fulu{it['no']}-v*.mp3")):
-        if os.path.basename(old) != name:
-            os.remove(old)
+        os.remove(old)
     return f"""  <div class="audiorow"><div class="audlab">朗 诵 · 只读页上选段，不录的部分不念</div>
     <div class="audwrap">
       <button class="audbtn" type="button" aria-label="播放"><svg viewBox="0 0 12 12"><path d="M2 1.2v9.6L10.4 6z"/></svg></button>
       <div class="audbar"><i></i></div>
       <span class="audtime">--:--</span>
     </div>
-    <audio preload="metadata" src="audio/{name}"></audio></div>
+    <audio preload="metadata" src="audio/{name}?v={ver}"></audio></div>
 """
 
 

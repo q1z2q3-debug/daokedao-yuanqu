@@ -12,7 +12,7 @@
 docs/            站点（Pages 走 main:/docs）
   lesson001.html …  index.html  mulu.html  fulu.html
   img/    lessonNNN.jpg（主图）shufaNNN.svg（书法栏）
-  audio/  lessonNNN-v<VER>.mp3  fuluNN-v<VER>.mp3
+  audio/  lessonNNN.mp3  fuluNN.mp3（稳定名，页内以 ?v=<VER> 破缓存）
 scripts/         build_songci.py（课页与首页）、build_toc.py、embed_fonts.py、
                  calligraphy_svg.py、scene_yuanqu.py（主图）、paint_yuanqu.py（人马笔法）
 book/            选目、母本
@@ -38,3 +38,13 @@ python3 scripts/embed_fonts.py                # 字形子集
 - 0.1.0：001 天净沙·秋思（页＋主图＋书法栏）；骨架、选目八十课定稿。
 - 0.1.1：001 主图改仿儿童简约画法，出素描、上色、成片三联（`scene_childstyle.py`）。
 - 0.1.2：主图收干净（树／马），画法落成 `book/画法-主图-示例.md`，后续照此推进。
+
+## 许可
+
+- 正文、课页、选目、释义文字、主图与书法栏：CC BY-NC-SA 4.0
+- `scripts/` 代码：MIT
+- 字体不随本库再授权，见 `assets/fonts/` 各原许可；详见 `LICENSE`。
+
+## 引用
+
+见 `CITATION.cff`（cff-version 1.2.0）。引用请注明「润泽说 道可道之元曲」、作者与版本。

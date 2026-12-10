@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: 润泽说 道可道之元曲
+message: 引用本卷请注明作者与版本。
+type: book
+authors:
+  - family-names: 乔
+    given-names: 忠
+    alias: 润泽
+version: 0.1.93
+date-released: 2026-12-11
+license: CC-BY-NC-SA-4.0
+url: https://q1z2q3-debug.github.io/daokedao-yuanqu/
+repository-code: https://github.com/q1z2q3-debug/daokedao-yuanqu
+keywords:
+  - 元曲
+  - 蒙学
+  - 散曲
+  - 儿童读本
+abstract: >-
+  元曲蒙学读本，正编八十课一课一支小令，附册套数四支。每课含原文、字词、结构、
+  亲子问答、书法栏、主图与朗诵音频，供三至六岁儿童与家长对读。

@@ -406,25 +406,23 @@ def lesson_page(d, svg):
     audio_src = ""
     if has_audio:
         os.makedirs(os.path.join(_root, "docs", "audio"), exist_ok=True)
-        try:
-            _ver = open(os.path.join(_root, "VERSION"), encoding="utf-8").read().strip().replace(".", "")
-            _ver = _ver.lstrip("0") or "0"
-        except Exception:
-            _ver = "0"
-        _name = f"lesson{no:03d}-v{_ver}.mp3"
+        _name = f"lesson{no:03d}.mp3"
         _sh.copyfile(_hits[0], os.path.join(_root, "docs", "audio", _name))
-        # 只留当前版本，旧版同名文件清掉，免得仓库里堆一摞
+        # 只留当前稳定名，旧版带版本号的文件一并清掉
         for _old in _glob.glob(os.path.join(_root, "docs", "audio", f"lesson{no:03d}-v*.mp3")):
-            if os.path.basename(_old) != _name:
-                os.remove(_old)
+            os.remove(_old)
         audio_src = f"audio/{_name}"
+    try:
+        _ver = open(os.path.join(_root, "VERSION"), encoding="utf-8").read().strip()
+    except Exception:
+        _ver = "0"
     audio_block = (f"""  <div class="audiorow"><div class="audlab">朗 诵 · 报题起头，一句一顿，一气读下来</div>
     <div class="audwrap">
       <button class="audbtn" type="button" aria-label="播放"><svg viewBox="0 0 12 12"><path d="M2 1.2v9.6L10.4 6z"/></svg></button>
       <div class="audbar"><i></i></div>
       <span class="audtime">--:--</span>
     </div>
-    <audio preload="metadata" src="{audio_src}"></audio></div>
+    <audio preload="metadata" src="{audio_src}?v={_ver}"></audio></div>
 """ if has_audio else "")
 
     return f"""{HEAD.format(title=f'第{no:03d}课 {d["title"]} · 儿童版／家长版 · 润泽说 道可道之元曲',
