@@ -477,8 +477,8 @@ def build(title, lines, out, style):
             emit(ch, 48, hy + 56 + i * 40, 34, faces_=xing)
     elif mode == "right_col":
         tx = W - 70
-        for i, ch in enumerate(title):
-            emit(ch, tx, 100 + i * 48, 42, faces_=kai + faces)
+        for i, ch in enumerate(title.replace("·", "　")):
+            emit(ch, tx, 100 + i * 44, 38, faces_=kai + faces)
     elif mode == "right_low":
         tx = W - 64
         y0 = int(H * 0.40)
