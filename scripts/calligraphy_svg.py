@@ -112,6 +112,11 @@ STYLES = {
                       grid=False, size=146, gap=176, colw=198, slant=-1.6,
                       stretch=1.0, dry=0.20, title="top_right",
                       note="润泽 书 · 元曲 · 帆归", seal=84, seal_at="left_below"),
+    # 069 折桂令·题金山寺：小薇无格，六列，题压中上，印右下
+    "xiaowei_none69": dict(cols_per_row=6, per_line=True, face_set="xiaowei",
+                           ink="#2A2724", grid="none", size=124, gap=146, colw=158,
+                           slant=-1.8, stretch=1.02, dry=0.14, title="top_center",
+                           note="润泽 书 · 元曲 · 一半云埋", seal=70, seal_at="bottom_right"),
     # 068 山坡羊·燕城述怀：马善政压双线竖格，六列（十一句短句），题压右上，印右下
     "longcang_ge68": dict(cols_per_row=11, per_line=True, face_set="longcang_kai",
                            ink="#302C26", grid="ge", size=96, gap=110, colw=112,
@@ -626,7 +631,7 @@ if __name__ == "__main__":
            "047": "xiaowei_shu47",
            "048": "longcang_fang",
            "049": "zhimang_lie",
-           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61", "062": "xiaowei_ge62", "063": "wenkai_none63", "064": "zhimang_none64", "065": "mashan_heng65", "066": "wenkai_shuang66", "067": "longcang_none67", "068": "longcang_ge68"}
+           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61", "062": "xiaowei_ge62", "063": "wenkai_none63", "064": "zhimang_none64", "065": "mashan_heng65", "066": "wenkai_shuang66", "067": "longcang_none67", "068": "longcang_ge68", "069": "xiaowei_none69"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
