@@ -137,6 +137,11 @@ STYLES = {
                         ink="#2A2620", grid="shu", size=124, gap=146, colw=126,
                         slant=-1.0, stretch=1.05, dry=0.22, title="left_mid_col",
                         note="润泽 书 · 元曲 · 茶药琴棋", seal=58, seal_at="right_low"),
+    # 076 水仙子·寻梅：龙藏双线竖格，八列，题压左上竖排，印右上
+    "longcang_shuang76": dict(cols_per_row=8, per_line=True, face_set="longcang_kai",
+                             ink="#2C2822", grid="shuang", size=112, gap=132, colw=118,
+                             slant=-1.8, stretch=1.04, dry=0.20, title="top_left_col",
+                             note="润泽 书 · 元曲 · 淡月昏黄", seal=60, seal_at="right_top"),
     # 070 人月圆·会稽怀古：马善政无格，十一列一横排，题压左下竖排，印右上
     "mashan_none70": dict(cols_per_row=11, per_line=True, face_set="mashan",
                           ink="#2A2723", grid="none", size=104, gap=122, colw=126,
@@ -661,7 +666,7 @@ if __name__ == "__main__":
            "047": "xiaowei_shu47",
            "048": "longcang_fang",
            "049": "zhimang_lie",
-           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61", "062": "xiaowei_ge62", "063": "wenkai_none63", "064": "zhimang_none64", "065": "mashan_heng65", "066": "wenkai_shuang66", "067": "longcang_none67", "068": "longcang_ge68", "069": "wenkai_ge69", "070": "mashan_none70", "071": "wenkai_ge71", "072": "mashan_kuan72", "073": "zhimang_shu73", "074": "wenkai_shuang74", "075": "mashan_shu75"}
+           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61", "062": "xiaowei_ge62", "063": "wenkai_none63", "064": "zhimang_none64", "065": "mashan_heng65", "066": "wenkai_shuang66", "067": "longcang_none67", "068": "longcang_ge68", "069": "wenkai_ge69", "070": "mashan_none70", "071": "wenkai_ge71", "072": "mashan_kuan72", "073": "zhimang_shu73", "074": "wenkai_shuang74", "075": "mashan_shu75", "076": "longcang_shuang76"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
