@@ -32,6 +32,8 @@ FACES = {
     "longcang": (F_LONG, F_MASHAN),
     "xiaowei": (F_XIAOWEI, F_MASHAN),
     "wenkai": (F_WENKAI, F_MASHAN),
+    # 生僻字（如「歊」）龙藏缺字，落回文楷
+    "longcang_kai": (F_LONG, F_WENKAI, F_MASHAN),
 }
 
 SEAL_RED = "#9e3b28"

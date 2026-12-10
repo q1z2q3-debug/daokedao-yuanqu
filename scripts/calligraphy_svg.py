@@ -34,7 +34,7 @@ STYLES = {
                    colw=150, slant=-0.4, stretch=1.18, dry=0.38, title="bottom_right",
                    note="润泽 书 · 元曲 · 冬", seal=78, seal_at="right_top"),
     # 008 大德歌·春：长撇行书（龙藏），竖排密行、题头压右上、落款起左
-    "longcang_hang": dict(face_set="longcang", ink="#2c2a24", grid=False, size=84, gap=98,
+    "longcang_hang": dict(face_set="longcang_kai", ink="#2c2a24", grid=False, size=84, gap=98,
                           colw=116, slant=-2.6, stretch=1.02, dry=0.24, title="top_right",
                           note="润泽 书 · 元曲 · 大德歌春", seal=80, seal_at="left_below"),
     # 023 四块玉·闲适：小薇清楷压方格，句短行疏，题竖列起左腰偏下
@@ -68,7 +68,7 @@ STYLES = {
                         stretch=1.0, dry=0.20, title="top_right",
                         note="润泽 书 · 元曲 · 贪小利", seal=86, seal_at="left_below"),
     # 029 水仙子·讥时：龙藏行书无格，字大行宽，末三句连着排，题压右腰
-    "longcang_da": dict(cols_per_row=8, per_line=True, face_set="longcang", ink="#2a2622",
+    "longcang_da": dict(cols_per_row=8, per_line=True, face_set="longcang_kai", ink="#2a2622",
                         grid=False, size=102, gap=134, colw=158, slant=-3.4,
                         stretch=1.02, dry=0.30, title="right_center",
                         note="润泽 书 · 元曲 · 讥时", seal=88, seal_at="left_below"),
@@ -93,7 +93,7 @@ STYLES = {
                        stretch=1.02, dry=0.34, title="top_right",
                        note="润泽 书 · 元曲 · 叹世", seal=86, seal_at="left_below"),
     # 034 阳春曲·知几：龙藏行书压方格，字大格宽，五句五列，题压中底
-    "longcang_dage": dict(cols_per_row=5, per_line=True, face_set="longcang", ink="#28231f",
+    "longcang_dage": dict(cols_per_row=5, per_line=True, face_set="longcang_kai", ink="#28231f",
                         grid="ge", size=150, gap=182, colw=204, slant=-3.0,
                         stretch=1.0, dry=0.28, title="bottom_center",
                         note="润泽 书 · 元曲 · 知几", seal=82, seal_at="left_below"),
@@ -113,7 +113,7 @@ STYLES = {
                       stretch=1.0, dry=0.20, title="top_right",
                       note="润泽 书 · 元曲 · 帆归", seal=84, seal_at="left_below"),
     # 067 塞鸿秋·凌歊台怀古：龙藏无格，六列，题压右中竖排，印左下
-    "longcang_none67": dict(cols_per_row=6, per_line=True, face_set="longcang",
+    "longcang_none67": dict(cols_per_row=6, per_line=True, face_set="longcang_kai",
                             ink="#33302A", grid="none", size=118, gap=140, colw=154,
                             slant=1.6, stretch=1.03, dry=0.20, title="right_col",
                             note="润泽 书 · 元曲 · 坟如故", seal=72, seal_at="left_below"),
@@ -148,7 +148,7 @@ STYLES = {
                          slant=-1.6, stretch=1.02, dry=0.14, title="top_right",
                          note="润泽 书 · 元曲 · 半窗", seal=76, seal_at="right_top"),
     # 060 醉中天·佳人脸上黑痣：龙藏行书压横格，七列，题压中上横排
-    "longcang_heng60": dict(cols_per_row=7, per_line=True, face_set="longcang",
+    "longcang_heng60": dict(cols_per_row=7, per_line=True, face_set="longcang_kai",
                             ink="#2A2620", grid="heng", size=112, gap=128, colw=150,
                             slant=-3.0, stretch=0.98, dry=0.22, title="top_center",
                             note="润泽 书 · 元曲 · 黑痣", seal=78, seal_at="bottom_right"),
@@ -193,7 +193,7 @@ STYLES = {
                              slant=-1.6, stretch=1.04, dry=0.16, title="right_top_col",
                              note="润泽 书 · 元曲 · 闺思", seal=78, seal_at="bottom_right"),
     # 051 四块玉·马嵬坡：龙藏行书压双线竖格，七句七列，题起左上竖
-    "longcang_shuang": dict(cols_per_row=7, per_line=True, face_set="longcang",
+    "longcang_shuang": dict(cols_per_row=7, per_line=True, face_set="longcang_kai",
                             ink="#2b2620", grid="shuang", size=150, gap=182, colw=186,
                             slant=-1.8, stretch=1.02, dry=0.22, title="left_top_col",
                             note="润泽 书 · 元曲 · 马嵬", seal=82, seal_at="right_below"),
@@ -208,7 +208,7 @@ STYLES = {
                         slant=-1.4, stretch=1.06, dry=0.14, title="left_top_col",
                         note="润泽 书 · 元曲 · 燕子", seal=80, seal_at="right_below"),
     # 048 鹦鹉曲·山亭逸兴：龙藏压方格，八列大字，题压左上横排
-    "longcang_fang": dict(cols_per_row=8, per_line=True, face_set="longcang",
+    "longcang_fang": dict(cols_per_row=8, per_line=True, face_set="longcang_kai",
                           ink="#2a2c26", grid="ge", size=146, gap=168, colw=186,
                           slant=-1.2, stretch=1.04, dry=0.20, title="top_center",
                           note="润泽 书 · 元曲 · 山亭", seal=82, seal_at="left_below"),
@@ -243,7 +243,7 @@ STYLES = {
                         stretch=1.0, dry=0.08, title="left_mid_col",
                         note="润泽 书 · 元曲 · 骊山", seal=80, seal_at="right_below"),
     # 041 山坡羊·潼关怀古：龙藏行书压竖格，八列（末二句短），题压右上竖
-    "longcang_shu": dict(cols_per_row=8, per_line=True, face_set="longcang", ink="#282420",
+    "longcang_shu": dict(cols_per_row=8, per_line=True, face_set="longcang_kai", ink="#282420",
                          grid="shu", size=134, gap=168, colw=172, slant=-2.2,
                          stretch=1.0, dry=0.20, title="right_top_col",
                          note="润泽 书 · 元曲 · 怀古", seal=82, seal_at="left_below"),
@@ -263,7 +263,7 @@ STYLES = {
                       stretch=1.0, dry=0.14, title="right_center",
                       note="润泽 书 · 元曲 · 晴岚", seal=84, seal_at="left_below"),
     # 022 人月圆·山中书事：龙藏行书压横竹简，字稍散，题压左上
-    "longcang_heng": dict(cols_per_row=6, per_line=True, face_set="longcang", ink="#3a322e",
+    "longcang_heng": dict(cols_per_row=6, per_line=True, face_set="longcang_kai", ink="#3a322e",
                           grid="heng", size=90, gap=122, colw=134, slant=-3.2,
                           stretch=1.0, dry=0.30, title="right_col",
                           note="润泽 书 · 元曲 · 山中", seal=86, seal_at="left_below"),
@@ -288,7 +288,7 @@ STYLES = {
                          title="top_center", note="润泽 书 · 元曲 · 春情", seal=84,
                          seal_at="left_below"),
     # 017 十二月过尧民歌·别情：龙藏行书压方格，题压右下
-    "longcang_ge": dict(cols_per_row=12, face_set="longcang", ink="#3a3230", grid="ge", size=63, gap=88,
+    "longcang_ge": dict(cols_per_row=12, face_set="longcang_kai", ink="#3a3230", grid="ge", size=63, gap=88,
                         colw=104, slant=-3.0, stretch=0.99, dry=0.26, title="bottom_right",
                         note="润泽 书 · 元曲 · 别情", seal=82, seal_at="left_below"),
     # 016 沉醉东风·送别：文楷无格，题竖列起左上角，款在右列，印压左下
@@ -478,7 +478,7 @@ def build(title, lines, out, style):
     elif mode == "right_col":
         tx = W - 70
         for i, ch in enumerate(title):
-            emit(ch, tx, 100 + i * 48, 42, faces_=kai)
+            emit(ch, tx, 100 + i * 48, 42, faces_=kai + faces)
     elif mode == "right_low":
         tx = W - 64
         y0 = int(H * 0.40)
