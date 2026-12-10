@@ -112,6 +112,11 @@ STYLES = {
                       grid=False, size=146, gap=176, colw=198, slant=-1.6,
                       stretch=1.0, dry=0.20, title="top_right",
                       note="润泽 书 · 元曲 · 帆归", seal=84, seal_at="left_below"),
+    # 062 沉醉东风·渔夫：小薇清楷压方格，七列，题压右中，印右下
+    "xiaowei_ge62": dict(cols_per_row=7, per_line=True, face_set="xiaowei",
+                         ink="#282520", grid="ge", size=104, gap=126, colw=148,
+                         slant=-2.0, stretch=1.0, dry=0.16, title="right_center",
+                         note="润泽 书 · 元曲 · 忘机", seal=74, seal_at="right_below"),
     # 061 蟾宫曲·梦中作：文楷压竖格，九列（长句合一列），题压右上，印右上
     "wenkai_shu61": dict(cols_per_row=9, per_line=True, face_set="wenkai",
                          ink="#2B2926", grid="shu", size=98, gap=118, colw=132,
@@ -591,7 +596,7 @@ if __name__ == "__main__":
            "047": "xiaowei_shu47",
            "048": "longcang_fang",
            "049": "zhimang_lie",
-           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61"}
+           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61", "062": "xiaowei_ge62"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
