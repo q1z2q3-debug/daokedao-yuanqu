@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.1.94 — 2026-12-11
+
+- 元曲安卓离线包首发：`daokedao-yuanqu-v0.1.94.apk`（42.0 MB），零权限、断网可读，WebView 读 `assets/` 下整站。
+- 图标新绘一副（纸底 #F7F4EE、朱双圈、墨本字「曲」五档 + adaptive 前景），脚本 `scripts/mkicon.py`。
+- 五条验收皆过：清单（package `com.runze.daokedaoyuanqu`、versionCode 1094、label「道可道之元曲」、launchable `MainActivity`）、正式签名（v1/v2/v3 全 true，证书 SHA-256 ab46bead…）、断链 0（743 条内链全在内）、字体两枚在包、零 uses-permission。
+- 启动门三行核过：badging 可启动、dexdump 见 `Lcom/runze/daokedaoyuanqu/MainActivity;`、dex 内无 `__PACKAGE__`/`__PAPER__` 占位符。
+- 首页出「安卓离线包」下载块（`apk-dl` 标记，灌资产时自动剥除），下载区 `docs/dl/` 带包与 SHA256SUMS。
+
 ## 0.1.93 (2026-12-10)
 
 - 复听清账：074「团栾灯花，稚子山妻」、076「忽相逢缟袂绡裳」各注入读音提示后重录。ASR 仍作「稚子杉栖」「搞妹萧昌」，但正是 shan qi、gao mei xiao shang 的同音（裳古读 chang 亦通），可判读对，两处存疑解除。

@@ -39,6 +39,12 @@ python3 scripts/embed_fonts.py                # 字形子集
 - 0.1.1：001 主图改仿儿童简约画法，出素描、上色、成片三联（`scene_childstyle.py`）。
 - 0.1.2：主图收干净（树／马），画法落成 `book/画法-主图-示例.md`，后续照此推进。
 
+## 安卓离线包
+
+`docs/dl/daokedao-yuanqu-v0.1.94.apk`（约 42 MB，零权限、断网可读）。
+
+包内是整站复制：八十课课页、附册四支、八十四段朗诵、一百六十张主图与八十条书法栏、两枚字体，全部在 `assets/`，WebView 只读本地，不联网、不要任何系统权限。安装包用系列统一证书签名（SHA-256 `ab46bead…f4ea`），校验值见 `docs/dl/SHA256SUMS.txt`。出包工程在 `dist/apk-yuanqu/`（不入库），图标由 `scripts/mkicon.py` 绘制。
+
 ## 许可
 
 - 正文、课页、选目、释义文字、主图与书法栏：CC BY-NC-SA 4.0

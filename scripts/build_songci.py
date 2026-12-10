@@ -531,7 +531,7 @@ def apk_block():
     """首页下载块：包与 SUMS 都在 docs/dl 时才出；APK 灌资产时按标记剥除。"""
     import os
     ver = open(os.path.join(os.path.dirname(DOCS), "VERSION"), encoding="utf-8").read().strip()
-    name = f"daokedao-songci-v{ver}.apk"
+    name = f"daokedao-yuanqu-v{ver}.apk"
     path = os.path.join(DOCS, "dl", name)
     if not os.path.exists(path):
         return ""
@@ -539,7 +539,7 @@ def apk_block():
     return (f'<!-- apk-dl:start -->\n<div class="apkdl"><p><b>安卓离线包</b>'
             f'　<a href="dl/{name}">{name}</a>　{mb:.1f} MB　'
             f'<a href="dl/SHA256SUMS.txt">SHA256</a></p>'
-            f'<p class="small">零权限，断网可读：八十课、附册八首、八十八段朗诵与全部主图都在包内。</p></div>\n'
+            f'<p class="small">零权限，断网可读：八十课、附册四支、八十四段朗诵与全部主图、书法栏都在包内。</p></div>\n'
             f'<!-- apk-dl:end -->')
 
 
