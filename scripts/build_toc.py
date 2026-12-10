@@ -41,13 +41,17 @@ for sec, nos in ji:
     span = "、".join(str(n) for n in nos)
     jrows.append(f'<tr><th>{sec}</th><td>{len(nos)} 课</td><td class="num">{span}</td></tr>')
 
-# 附册
-FULU = [("忆江南", "江南好", "白居易", "唐"), ("渔歌子", "西塞山前白鹭飞", "张志和", "唐"),
-        ("菩萨蛮", "平林漠漠烟如织", "旧题李白", "唐"), ("菩萨蛮", "人人尽说江南好", "韦庄", "唐"),
-        ("摊破浣溪沙", "菡萏香销翠叶残", "李璟", "五代"), ("虞美人", "春花秋月何时了", "李煜", "五代"),
-        ("相见欢", "无言独上西楼", "李煜", "五代"), ("浪淘沙令", "帘外雨潺潺", "李煜", "五代")]
-frows = "".join(f'<tr><td class="no">附{i:02d}</td><td class="ti">{p} · {t}</td><td class="au">{a}</td><td class="pai">{d}</td><td class="band">—</td></tr>'
-                for i, (p, t, a, d) in enumerate(FULU, 1))
+# 附册（元曲卷 · 套数四支，链到 fulu.html）
+FULU = [("双调·夜行船", "秋思", "马致远", "双调", 7, "fu01"),
+        ("南吕·一枝花", "不伏老", "关汉卿", "南吕", 4, "fu02"),
+        ("般涉调·哨遍", "高祖还乡", "睢景臣", "般涉调", 8, "fu03"),
+        ("般涉调·耍孩儿", "庄家不识勾阑", "杜仁杰", "般涉调", 10, "fu04")]
+frows = "".join(
+    f'<tr><td class="no">附{i:02d}</td>'
+    f'<td class="ti"><a href="fulu.html#{h}">{p} · {t}</a></td>'
+    f'<td class="au">{a}</td><td class="pai">{d}</td>'
+    f'<td class="band">{n}支</td></tr>'
+    for i, (p, t, a, d, n, h) in enumerate(FULU, 1))
 
 html = f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
@@ -98,16 +102,16 @@ tr:hover td{{background:#fbf7ee}}
 {''.join(jrows)}
 </tbody></table>
 
-<div class="sec-h"><b>附册 · 唐五代八首</b><span>另册单行</span></div>
+<div class="sec-h"><b>附册 · 套数四支</b><span>另册单行 · 支数</span></div>
 <table>
 <tbody>
 {frows}
 </tbody></table>
 <p style="margin-top:12px;font-size:13px;color:#6b6358;line-height:1.95">
-附册八首是词的源头，不作课，不套课本两面体例；<a href="fulu.html" style="color:#9b2d20">另见附册页</a>。
+套数篇幅长、衬字多，不入正编；此只列宫调、支数与曲牌次第，选段见<a href="fulu.html" style="color:#9b2d20">附册页</a>。
 </p>
 
-<div class="foot"><span>正编八十课 · 十辑余绪十五 · 附册八首</span><img src="seal.svg" alt="润泽印"></div>
+<div class="foot"><span>正编八十课 · 十五辑 · 附册套数四支</span><img src="seal.svg" alt="润泽印"></div>
 </div></body></html>'''
 open(os.path.join(ROOT, "docs", "mulu.html"), "w", encoding="utf-8").write(html)
 print("ok mulu.html", total, "课", len(ji), "辑")
