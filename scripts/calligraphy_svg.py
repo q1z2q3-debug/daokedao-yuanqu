@@ -117,6 +117,11 @@ STYLES = {
                         ink="#2B2823", grid="ge", size=88, gap=100, colw=104,
                         slant=-1.2, stretch=1.0, dry=0.12, title="right_top_col",
                         note="润泽 书 · 元曲 · 黍离离", seal=60, seal_at="bottom_left"),
+    # 072 叨叨令·道情：马善政无格宽排，七列，题压右中，印左下
+    "mashan_kuan72": dict(cols_per_row=7, per_line=True, face_set="mashan",
+                          ink="#2A2721", grid="none", size=120, gap=148, colw=168,
+                          slant=-1.0, stretch=1.04, dry=0.20, title="right_mid_col",
+                          note="润泽 书 · 元曲 · 一枕葫芦", seal=64, seal_at="bottom_left"),
     # 070 人月圆·会稽怀古：马善政无格，十一列一横排，题压左下竖排，印右上
     "mashan_none70": dict(cols_per_row=11, per_line=True, face_set="mashan",
                           ink="#2A2723", grid="none", size=104, gap=122, colw=126,
@@ -641,7 +646,7 @@ if __name__ == "__main__":
            "047": "xiaowei_shu47",
            "048": "longcang_fang",
            "049": "zhimang_lie",
-           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61", "062": "xiaowei_ge62", "063": "wenkai_none63", "064": "zhimang_none64", "065": "mashan_heng65", "066": "wenkai_shuang66", "067": "longcang_none67", "068": "longcang_ge68", "069": "wenkai_ge69", "070": "mashan_none70", "071": "wenkai_ge71"}
+           "050": "wenkai_fang", "051": "longcang_shuang", "052": "zhimang_shuang52", "053": "mashan_low53", "054": "zhimang_ge54", "055": "xiaowei_big55", "056": "wenkai_heng56", "057": "xiaowei_heng57", "058": "mashan_shu58", "059": "zhimang_shu59", "060": "longcang_heng60", "061": "wenkai_shu61", "062": "xiaowei_ge62", "063": "wenkai_none63", "064": "zhimang_none64", "065": "mashan_heng65", "066": "wenkai_shuang66", "067": "longcang_none67", "068": "longcang_ge68", "069": "wenkai_ge69", "070": "mashan_none70", "071": "wenkai_ge71", "072": "mashan_kuan72"}
     for d in m.LESSONS:
         no = f"{d['no']:03d}"
         if no not in which:
