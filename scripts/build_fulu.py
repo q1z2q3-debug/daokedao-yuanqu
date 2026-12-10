@@ -99,7 +99,84 @@ justify-content:space-between;color:#8a8277;font-size:12px;letter-spacing:.1em}
 a{color:#8f3b2c;text-decoration:none;border-bottom:1px dotted #d6bfae}
 """
 
+AUDCSS = """
+.audwrap{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-radius:23px;
+background:#f2f1ee;border:1px solid #e3ddd0}
+.audbtn{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:15px;background:#a6362c;
+display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.audbtn svg{width:12px;height:12px;fill:#fdfaf4;display:block}
+.audbtn:active{transform:scale(.94)}
+.audbar{position:relative;flex:1 1 auto;height:4px;border-radius:2px;background:#ddd6c7;cursor:pointer}
+.audbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:#a6362c}
+.audbar::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.audtime{flex:0 0 auto;font:13px/1 -apple-system,"PingFang SC",sans-serif;color:#6b6459;
+font-variant-numeric:tabular-nums}
+.audiorow audio{display:none}
+.audiorow{margin:10px 0 4px}
+.audlab{font-size:12px;color:#8b8377;letter-spacing:.12em;margin:0 0 8px}
+"""
+
+AUDJS = """<script>
+(function(){
+  var pad=function(n){return n<10?'0'+n:''+n};
+  var mmss=function(t){if(!isFinite(t)||t<0)t=0;return Math.floor(t/60)+':'+pad(Math.floor(t%60))};
+  document.querySelectorAll('.audiorow').forEach(function(row){
+    var a=row.querySelector('audio'), btn=row.querySelector('.audbtn'),
+        bar=row.querySelector('.audbar'), fill=row.querySelector('.audbar i'),
+        time=row.querySelector('.audtime'), icon=btn.querySelector('svg');
+    var PLAY='<path d="M2 1.2v9.6L10.4 6z"/>', PAUSE='<path d="M1.6 1.2h3.1v9.6H1.6zM7.3 1.2h3.1v9.6H7.3z"/>';
+    var refresh=function(){
+      if(a.duration&&isFinite(a.duration)) time.textContent=mmss(a.currentTime)+' / '+mmss(a.duration);
+      fill.style.width=(a.duration?(a.currentTime/a.duration*100):0)+'%';
+    };
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      document.querySelectorAll('audio').forEach(function(x){if(x!==a){x.pause()}});
+      if(a.paused){a.play().catch(function(){time.textContent='点播放'})}else{a.pause()}
+    });
+    a.addEventListener('play',function(){icon.innerHTML=PAUSE});
+    a.addEventListener('pause',function(){icon.innerHTML=PLAY});
+    a.addEventListener('ended',function(){icon.innerHTML=PLAY;a.currentTime=0;refresh()});
+    a.addEventListener('timeupdate',refresh);
+    a.addEventListener('loadedmetadata',refresh);
+    bar.addEventListener('click',function(e){
+      var r=bar.getBoundingClientRect(), p=(e.clientX-r.left)/r.width;
+      if(a.duration&&isFinite(a.duration)) a.currentTime=Math.max(0,Math.min(1,p))*a.duration;
+    });
+  });
+})();
+</script>"""
+
+
+def audio_for(it):
+    """把 音频/附册NN-*.mp3 复制到 docs/audio/fuluNN-v<ver>.mp3，并给出播放条。"""
+    import glob, os, shutil
+    hits = sorted(glob.glob(os.path.join(ROOT, "音频", f"附册{it['no']}-*-朗诵.mp3")))
+    if not hits:
+        return ""
+    try:
+        ver = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip().replace(".", "")
+        ver = ver.lstrip("0") or "0"
+    except Exception:
+        ver = "0"
+    os.makedirs(os.path.join(ROOT, "docs", "audio"), exist_ok=True)
+    name = f"fulu{it['no']}-v{ver}.mp3"
+    shutil.copyfile(hits[0], os.path.join(ROOT, "docs", "audio", name))
+    for old in glob.glob(os.path.join(ROOT, "docs", "audio", f"fulu{it['no']}-v*.mp3")):
+        if os.path.basename(old) != name:
+            os.remove(old)
+    return f"""  <div class="audiorow"><div class="audlab">朗 诵 · 只读页上选段，不录的部分不念</div>
+    <div class="audwrap">
+      <button class="audbtn" type="button" aria-label="播放"><svg viewBox="0 0 12 12"><path d="M2 1.2v9.6L10.4 6z"/></svg></button>
+      <div class="audbar"><i></i></div>
+      <span class="audtime">--:--</span>
+    </div>
+    <audio preload="metadata" src="audio/{name}"></audio></div>
+"""
+
+
 def render():
+    VER = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
     body = []
     for it in ITEMS:
         seg = []
@@ -115,7 +192,7 @@ def render():
     <span class="au">元 · {it["author"]}</span></div>
   <div class="meta">宫调 {it["diao"]}　套数 {it["zhi"]} 支　曲牌次第：{qu}</div>
   <div class="seg">{"".join(seg)}</div>
-  <div class="block"><h3>一句解说</h3><p>{it["why"]}</p></div>
+{audio_for(it)}  <div class="block"><h3>一句解说</h3><p>{it["why"]}</p></div>
   <div class="block"><h3>怎么读给孩子</h3><p>{it["read"]}</p></div>
   <div class="note">存疑与不录：{it["note"]}</div>
 </section>''')
@@ -128,7 +205,7 @@ def render():
 <meta name="description" content="元曲套数四支选段：马致远夜行船·秋思、关汉卿一枝花·不伏老、睢景臣哨遍·高祖还乡、杜仁杰耍孩儿·庄家不识勾阑。">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="theme.css">
-<style>{CSS}</style>
+<style>{CSS}{AUDCSS}</style>
 </head><body>
 <div class="fulu">
   <h1>附　册 · 套　数</h1>
@@ -141,9 +218,10 @@ def render():
 {"".join(body)}
   <div class="foot">
     <span><a href="mulu.html">← 回目录</a>　<a href="index.html">回首页</a></span>
-    <span>附册四则 · v0.1.83</span>
+    <span>附册四则 · v{VER}</span>
   </div>
 </div>
+{AUDJS}
 </body></html>
 '''
     open(OUT, "w", encoding="utf-8").write(html)
